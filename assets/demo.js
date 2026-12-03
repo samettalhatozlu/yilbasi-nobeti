@@ -42,6 +42,7 @@
     fistik: "Antep fıstığı", leblebi: "Leblebi", ampul: "Ampul", fis2: "Fiş", kirmizi: "kırmızı", yesil: "yeşil",
     canli: (b) => "Kriz: " + b
   };
+  const ondalik = (n) => EN ? n.toFixed(2) : n.toFixed(2).replace(".", ",");
   const azHareket = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- ses: tamamen tarayıcıda sentezlenir ---------- */
@@ -208,7 +209,7 @@
       });
       ar.querySelector(".d-ampul-sira").appendChild(b); return b;
     });
-    function yak(i) { const b = ampuller[i]; b.classList.add("yanik"); sesler.not(i); setTimeout(() => b.classList.remove("yanik"), 260); }
+    const sonme = []; function yak(i) { const b = ampuller[i]; clearTimeout(sonme[i]); b.classList.remove("yanik"); void b.offsetWidth; b.classList.add("yanik"); sesler.not(i); sonme[i] = setTimeout(() => b.classList.remove("yanik"), 300); }
     sira.forEach((n, j) => sonra(500 + j * 560, () => yak(n)));
     sonra(500 + sira.length * 560, () => {
       gosteriyor = false; ampuller.forEach((b) => (b.disabled = false));
@@ -249,8 +250,10 @@
       else if (seviye > ust) bitir(k, false, EN ? "TOO MUCH" : "ÇOK DOLDU");
       else { const n = el(`<div class="d-yuzen">${T.azDaha}</div>`); ar.appendChild(n); setTimeout(() => n.remove(), 900); }
     };
-    bardak.addEventListener("pointerdown", bas);
-    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => bardak.addEventListener(ev, birak));
+    // Bardak, tabak ve "Basılı tut" yazısı tek bir basma alanı: nereye basılırsa bardak dolar.
+    ar.addEventListener("pointerdown", (e) => { if (!e.isPrimary) return; try { ar.setPointerCapture(e.pointerId); } catch (_) {} bas(e); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => ar.addEventListener(ev, birak));
+    ar.addEventListener("contextmenu", (e) => e.preventDefault());
     bardak.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) bas(e); });
     bardak.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") birak(); });
     sureBaslat(k, 7, () => { dolduruyor = false; bitir(k, false, T.sure); });
@@ -261,7 +264,7 @@
     temizle();
     const ar = el(`<div class="d-final">
       <div class="d-amca" aria-hidden="true"><i></i><i></i><b></b></div><div class="d-balon">${T.amca}</div>
-      <div class="d-sayac" aria-live="off">10.00</div>
+      <div class="d-sayac" aria-live="off">${ondalik(10)}</div>
       <button type="button" class="d-nar" aria-label="${T.patlat}"><span></span></button>
       <div class="d-ipucu">${T.patlat}</div></div>`);
     const k = kabuk(ar, "23:59", T.finalB, T.finalA);
@@ -271,8 +274,8 @@
     function ciz(t) {
       if (bitti) return;
       const kalan = (hedef - t) / 1000;
-      if (kalan > 3) { sayac.textContent = kalan.toFixed(2); const s = Math.ceil(kalan); if (s !== son) { son = s; sesler.tik(); } }
-      else { sayac.textContent = "?.??"; sayac.classList.add("gizli"); }
+      if (kalan > 3) { sayac.textContent = ondalik(kalan); const s = Math.ceil(kalan); if (s !== son) { son = s; sesler.tik(); } }
+      else { sayac.textContent = EN ? "?.??" : "?,??"; sayac.classList.add("gizli"); }
       if (kalan < -1.2) { bitti = true; durum.delta = null; sonuc(k, null); return; }
       requestAnimationFrame(ciz);
     }
@@ -286,7 +289,7 @@
       if (bitti) return; bitti = true;
       const d = (performance.now() - hedef) / 1000; durum.delta = d;
       nar.classList.add("patladi"); sesler.nar();
-      sayac.classList.remove("gizli"); sayac.textContent = (d >= 0 ? "+" : "-") + Math.abs(d).toFixed(2);
+      sayac.classList.remove("gizli"); sayac.textContent = (d >= 0 ? "+" : "-") + ondalik(Math.abs(d));
       sonra(900, () => sonuc(k, d));
     });
   }
@@ -298,7 +301,7 @@
     const puan = durum.cozulen * 250 + narPuan;
     const u = puan >= 1500 ? 0 : puan >= 900 ? 1 : puan >= 400 ? 2 : 3;
     const satir = (s, v) => `<div class="d-satir"><span>${s}</span><i></i><b>${v}</b></div>`;
-    const sapma = d == null ? T.kacti : `${a.toFixed(2)} ${T.sn} ${d < 0 ? T.erken : T.gec}`;
+    const sapma = d == null ? T.kacti : `${ondalik(a)} ${T.sn} ${d < 0 ? T.erken : T.gec}`;
     const fis = el(`<div class="d-fis-kagit" role="region" aria-label="${T.fis}">
       <div class="d-fis-ust">${T.fis}</div><div class="d-fis-tarih">31.12 · 00:00</div>
       ${bina(durum.yanik)}
