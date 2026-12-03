@@ -1,14 +1,14 @@
 /* Yılbaşı Nöbeti · site stili. Risograf kartpostal: kâğıt, gece mavisi, nar, çam, ampul. */
-@font-face{font-family:"YN Display";src:url("fonts/fraunces-display.woff") format("woff");font-weight:900;font-display:swap}
-@font-face{font-family:"YN Serif";src:url("fonts/fraunces-text.woff") format("woff");font-weight:600;font-display:swap}
-@font-face{font-family:"YN Sans";src:url("fonts/bricolage-medium.woff") format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:"YN Sans";src:url("fonts/bricolage-bold.woff") format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:"YN Mono";src:url("fonts/IBMPlexMono-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"YN Display";src:url("fonts/AlfaSlabOne-Regular.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"YN Serif";src:url("fonts/rubik-semibold.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"YN Sans";src:url("fonts/rubik-medium.woff") format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"YN Sans";src:url("fonts/rubik-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"YN Mono";src:url("fonts/CourierPrime-Bold.ttf") format("truetype");font-weight:100 900;font-display:swap}
 
 :root{
   --kagit:#F1E8D6; --kagit-2:#F8F1E3; --gece:#23304F; --gece-2:#1A2440; --nar:#B8323A; --nar-koyu:#8E2418;
   --cam:#2C5A47; --ampul:#E6A934; --murekkep:#1D1915; --soluk:#5B5348;
-  --display:"YN Display",Georgia,serif; --serif:"YN Serif",Georgia,serif;
+  --display:"YN Display","Rockwell",serif; --serif:"YN Serif","Avenir Next",sans-serif;
   --sans:"YN Sans","Avenir Next","Segoe UI",sans-serif; --mono:"YN Mono",ui-monospace,Menlo,monospace;
   --golge:5px 5px 0 var(--murekkep);
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.35'/></svg>");
@@ -111,7 +111,7 @@ p{margin:0 0 1rem}
 .demo-alan{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:start}
 @media (max-width:980px){.demo-alan{grid-template-columns:1fr}}
 .cihaz{width:min(420px,100%);margin-inline:auto;background:var(--murekkep);border-radius:44px;padding:12px;box-shadow:10px 10px 0 var(--nar)}
-.ekran{position:relative;aspect-ratio:9/17;border-radius:34px;overflow:hidden;background:var(--gece);color:var(--kagit);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.ekran{position:relative;aspect-ratio:9/17;border-radius:34px;overflow:hidden;background:var(--gece);color:var(--kagit);user-select:none;-webkit-user-select:none;touch-action:manipulation;container-type:size}
 .ekran *{-webkit-tap-highlight-color:transparent}
 .demo-not{font:700 13px/1.5 var(--mono);color:var(--soluk);margin-top:16px;text-align:center}
 .ipuclari{display:grid;gap:12px;margin:24px 0}
@@ -248,15 +248,16 @@ p{margin:0 0 1rem}
 .d-yuzen{position:absolute;top:10%;font:700 1rem/1 var(--sans);animation:yuz .9s ease forwards}
 @keyframes yuz{to{transform:translateY(-24px);opacity:0}}
 /* final */
-.d-final{display:flex;flex-direction:column;align-items:center;width:100%;gap:8px}
+.d-final{display:flex;flex-direction:column;align-items:center;width:100%;gap:min(8px,1.2cqh)}
+@container (max-height:560px){.d-final .d-amca,.d-final .d-balon{display:none}}
 .d-amca{position:relative;width:58px;height:58px;border-radius:50%;background:#f4d3a6;border:2.5px solid #9b6b4a;align-self:flex-start;margin-left:6%}
 .d-amca i{position:absolute;top:20px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--murekkep);background:#fff}
 .d-amca i:first-child{left:11px}.d-amca i:nth-child(2){right:11px}
 .d-amca b{position:absolute;left:14px;right:14px;bottom:13px;height:7px;border-radius:9px;background:#8f8f8f}
 .d-balon{align-self:flex-end;margin:-50px 2% 0 0;background:var(--kagit-2);color:var(--murekkep);font:900 .95rem/1.2 var(--display);padding:10px 14px;border-radius:16px;max-width:64%}
-.d-sayac{font:900 clamp(3.2rem,15vw,4.4rem)/1 var(--display);margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.d-sayac{font:900 min(clamp(3.2rem,15vw,4.4rem),9.5cqh)/1 var(--display);margin:min(14px,2cqh) 0 min(6px,1cqh);font-variant-numeric:tabular-nums}
 .d-sayac.gizli{color:var(--ampul)}
-.d-nar{width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d75a60 0 12%,#b8323a 13% 70%,#8e2418);border:3px solid #6b141a;cursor:pointer;position:relative;transition:transform .12s}
+.d-nar{width:min(108px,17cqh);height:min(108px,17cqh);flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d75a60 0 12%,#b8323a 13% 70%,#8e2418);border:3px solid #6b141a;cursor:pointer;position:relative;transition:transform .12s}
 .d-nar::before{content:"";position:absolute;left:50%;top:-16px;width:34px;height:22px;transform:translateX(-50%);background:#8e2418;clip-path:polygon(0 100%,10% 20%,30% 60%,50% 0,70% 60%,90% 20%,100% 100%)}
 .d-nar:active{transform:scale(.94)}
 .d-nar.patladi{animation:patla .5s ease forwards}

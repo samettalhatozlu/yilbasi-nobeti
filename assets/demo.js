@@ -277,6 +277,10 @@
       requestAnimationFrame(ciz);
     }
     requestAnimationFrame(ciz);
+    requestAnimationFrame(() => {
+      const r = nar.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight - 12) nar.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
     sonra(11200, () => { if (bitti) return; bitti = true; durum.delta = null; sonuc(k, null); });
     nar.addEventListener("click", () => {
       if (bitti) return; bitti = true;
