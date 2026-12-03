@@ -1,6 +1,6 @@
 # Yılbaşı Nöbeti
 
-Yılbaşı gecesi sofrada tek telefonla 3–8 kişi oynanan, iPhone ve iPad için Türkçe parti oyununun web sitesi.
+Yılbaşı gecesi sofrada tek telefonla 3-8 kişi oynanan, iPhone ve iPad için Türkçe parti oyununun web sitesi.
 
 - Site: https://samettalhatozlu.github.io/yilbasi-nobeti/
 - Gizlilik politikası: https://samettalhatozlu.github.io/yilbasi-nobeti/gizlilik/ · [English](https://samettalhatozlu.github.io/yilbasi-nobeti/en/privacy/)

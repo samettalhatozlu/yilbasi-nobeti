@@ -18,6 +18,8 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--kagit) var(--grain);color:var(--murekkep);font:500 18px/1.6 var(--sans);overflow-x:hidden}
 img,video,svg{max-width:100%;display:block}
+img,video{height:auto}
+.galeri img,.galeri video{width:100%;aspect-ratio:600/1304;object-fit:cover}
 a{color:var(--nar);text-underline-offset:3px}
 a:hover{color:var(--nar-koyu)}
 :focus-visible{outline:3px solid var(--ampul);outline-offset:3px;border-radius:6px}
@@ -25,7 +27,6 @@ a:hover{color:var(--nar-koyu)}
 .skip:focus{left:12px}
 .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
 .ust{font:700 13px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--nar);display:flex;align-items:center;gap:10px;margin:0 0 14px}
-.ust::before{content:"";width:22px;height:2px;background:currentColor}
 h1,h2,h3{margin:0;font-weight:900;line-height:1.02}
 h1,h2{font-family:var(--display);letter-spacing:-.01em}
 h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.2}

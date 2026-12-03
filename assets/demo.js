@@ -17,7 +17,7 @@
     finalB: "MIDNIGHT", finalA: "The last seconds are hidden. Tap at exactly 00:00!",
     amca: "I'm counting! Get ready!", patlat: "POP!", kacti: "The pomegranate got away",
     fis: "KARDELEN APT. · DEMO RECEIPT", pencere: "Lit windows", sapma: "00:00 offset",
-    puan: "Score", unvan: "Title", tekrar: "Play again", uygulamada: "The app has 8 crises, a 3–8 player table mode and a 17-night calendar.",
+    puan: "Score", unvan: "Title", tekrar: "Play again", uygulamada: "The app has 8 crises, a 3-8 player table mode and a 17-night calendar.",
     erken: "early", gec: "late", sn: "s",
     unvanlar: ["Apartment's Pride", "Steady Neighbour", "Night Owl", "Left in the Dark"],
     plugs: ["IRON", "MIXER", "TOASTER", "KETTLE"], salter: "BREAKER",
@@ -35,7 +35,7 @@
     finalB: "GECE YARISI", finalA: "Son saniyeler gizli. Narı tam 00:00'da patlat!",
     amca: "Sayıyorum! Hazır olun!", patlat: "PATLAT!", kacti: "Nar kaçtı",
     fis: "KARDELEN APT. · DEMO FİŞİ", pencere: "Yanan pencere", sapma: "00:00 sapması",
-    puan: "Puan", unvan: "Unvan", tekrar: "Tekrar oyna", uygulamada: "Uygulamada 8 kriz, 3–8 kişilik sofra modu ve 17 gecelik takvim var.",
+    puan: "Puan", unvan: "Unvan", tekrar: "Tekrar oyna", uygulamada: "Uygulamada 8 kriz, 3-8 kişilik sofra modu ve 17 gecelik takvim var.",
     erken: "erken", gec: "geç", sn: "sn",
     unvanlar: ["Apartmanın Gururu", "Sağlam Komşu", "Gece Kuşu", "Karanlıkta Kalan Nöbetçi"],
     plugs: ["ÜTÜ", "MİKSER", "TOST", "ÇAYDANLIK"], salter: "ŞALTER",
@@ -119,7 +119,7 @@
     const ic = el(`<div class="d-giris">
       <div class="d-ust-yazi">${T.sira}</div>
       <div class="d-kapi" aria-hidden="true"><div class="d-kapi-no">1</div><div class="d-kapi-panel"></div><div class="d-kapi-panel"></div><div class="d-kapi-kol"></div></div>
-      <div class="d-paspas" aria-hidden="true">HOŞ GELDİNİZ</div>
+      <div class="d-paspas" aria-hidden="true">${EN ? "WELCOME" : "HOŞ GELDİNİZ"}</div>
       <h3 class="d-giris-b">${T.baslik}</h3><p>${T.altBaslik}</p>
       <button class="btn ampul d-basla" type="button">${T.kapi}</button></div>`);
     const k = kabuk(ic, "22:00");
@@ -282,7 +282,7 @@
       if (bitti) return; bitti = true;
       const d = (performance.now() - hedef) / 1000; durum.delta = d;
       nar.classList.add("patladi"); sesler.nar();
-      sayac.classList.remove("gizli"); sayac.textContent = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(2);
+      sayac.classList.remove("gizli"); sayac.textContent = (d >= 0 ? "+" : "-") + Math.abs(d).toFixed(2);
       sonra(900, () => sonuc(k, d));
     });
   }
